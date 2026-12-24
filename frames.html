@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্রেম স্টুডিও | প্রফেসর মোঃ আতাউর রহমান — ৬ নং টেপামধুপুর ইউনিয়ন, কাউনিয়া, রংপুর</title>
+<meta name="description" content="নিজের ছবি আপলোড করে লাল-সবুজ প্রচারণা ফ্রেম পরে প্রোফাইল ছবি বানান — ফ্রেম স্টুডিও।">
+<meta name="theme-color" content="#0A4230">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== টপবার ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="ticker" id="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+    <div class="topbar-links">
+      <a class="tb-link tb-page" href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener" title="পার্টির অফিসিয়াল ফেসবুক পেজ">
+        <span data-icon="facebook" data-size="15"></span><span class="txt">অফিসিয়াল পেজ</span>
+      </a>
+      <a class="tb-link tb-wa" href="#" data-wa target="_blank" rel="noopener" title="হোয়াটসঅ্যাপে যোগাযোগ">
+        <span data-icon="whatsapp" data-size="15"></span><span class="txt">হোয়াটসঅ্যাপ</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== হেডার ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-emblem"><span data-icon="star" data-size="26"></span></span>
+      <span class="brand-txt">
+        <strong>আতাউর রহমান</strong>
+        <span>৬ নং টেপামধুপুর · এনসিপি</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="মেনু" aria-expanded="false"><span data-icon="menu" data-size="24"></span></button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html"><span data-icon="home" data-size="17"></span> হোম</a>
+      <a href="index.html#bio"><span data-icon="book" data-size="17"></span> জীবনী</a>
+      <a href="index.html#promises"><span data-icon="check" data-size="17"></span> অঙ্গীকার</a>
+      <a href="index.html#wardmap"><span data-icon="map" data-size="17"></span> ওয়ার্ড ও ম্যাপ</a>
+      <a href="voters.html"><span data-icon="users" data-size="17"></span> ভোটার তথ্য</a>
+      <a href="frames.html" class="active"><span data-icon="camera" data-size="17"></span> ফ্রেম স্টুডিও</a>
+      <a href="index.html#contact" class="btn btn-red btn-sm nav-cta"><span data-icon="heart" data-size="16"></span> সমর্থন জানান</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== পেজ হেড ===== -->
+<section class="page-head">
+  <div class="container">
+    <h1><span data-icon="camera" data-size="32"></span> ফ্রেম স্টুডিও</h1>
+    <p>নিজের ছবি আপলোড করুন, পছন্দের লাল-সবুজ ফ্রেম বাছুন এবং ফেসবুক/হোয়াটসঅ্যাপ প্রোফাইলে ব্যবহার করে সমর্থন ছড়িয়ে দিন। ছবি কোথাও আপলোড হয় না — সব প্রসেসিং আপনার ডিভাইসেই হয়।</p>
+  </div>
+</section>
+
+<!-- ===== স্টুডিও ===== -->
+<div class="container" style="padding-bottom:40px">
+  <div class="studio-grid">
+    <!-- বাম প্যানেল -->
+    <div class="studio-panel">
+      <div class="drop-zone" id="dropZone">
+        <span data-icon="upload" data-size="34"></span>
+        <p>নিজের ছবি আপলোড করুন</p>
+        <span>ক্লিক করে বাছুন, ড্র্যাগ করে ছাড়ুন অথবা নিচের ক্যামেরা বাটন ব্যবহার করুন</span>
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" id="camBtn" onclick="document.getElementById('camInput').click()"><span data-icon="camera" data-size="17"></span> ক্যামেরা দিয়ে ছবি</button>
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" id="resetBtn"><span data-icon="refresh" data-size="17"></span> রিসেট</button>
+        <input type="file" id="camInput" accept="image/*" capture="user" hidden>
+      </div>
+
+      <div>
+        <div class="field" style="margin-bottom:10px"><label>ছবির সাইজ</label></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm active" data-ratio="1:1" style="flex:1;justify-content:center"><span data-icon="user" data-size="16"></span> ১:১ প্রোফাইল</button>
+          <button class="btn btn-outline btn-sm" data-ratio="4:5" style="flex:1;justify-content:center"><span data-icon="image" data-size="16"></span> ৪:৫ পোস্ট</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="field" style="margin-bottom:10px"><label>ফ্রেম ডিজাইন</label></div>
+        <div class="frame-picker" id="framePicker"></div>
+      </div>
+
+      <div class="field">
+        <label for="nameInput">আপনার নাম (সমর্থক ব্যাজ / প্রোফাইল রিং-এ দেখাবে)</label>
+        <input type="text" id="nameInput" placeholder="যেমন: মোঃ শাওন ইসলাম">
+      </div>
+
+      <div class="field">
+        <label for="zoomRange">জুম</label>
+        <div class="range-row">
+          <span data-icon="search" data-size="16"></span>
+          <input type="range" id="zoomRange" min="1" max="3" step="0.05" value="1">
+          <span data-icon="image" data-size="16"></span>
+        </div>
+      </div>
+
+      <button class="btn btn-gold btn-block btn-lg" id="downloadBtn" disabled><span data-icon="download" data-size="19"></span> ছবি ডাউনলোড (PNG)</button>
+    </div>
+
+    <!-- ডান ক্যানভাস -->
+    <div class="canvas-card">
+      <div class="canvas-stage">
+        <canvas id="mainCanvas" width="1080" height="1080"></canvas>
+      </div>
+      <p class="canvas-hint"><span data-icon="info" data-size="16"></span> ছবির অবস্থান ঠিক করতে ক্যানভাসে আঙুল/মাউস দিয়ে ড্র্যাগ করুন এবং জুম স্লাইডার ব্যবহার করুন।</p>
+      <div class="fb-highlight" style="margin-top:22px">
+        <span class="fb-shine" aria-hidden="true"></span>
+        <span class="fb-tag"><span data-icon="star" data-size="15"></span> পরবর্তী ধাপ</span>
+        <h3>প্রোফাইলে ব্যবহার করে প্রচারণা ছড়ান</h3>
+        <p>ফ্রেমযুক্ত ছবি ডাউনলোড করে ফেসবুক প্রোফাইল ও প্রোফাইল ছবি হিসেবে বসান, স্টোরিতে শেয়ার করুন এবং বন্ধু-পরিবারকেও করতে উৎসাহ দিন। এনসিপি-র অফিসিয়াল পেজে ফলো করে সব আপডেট পান।</p>
+        <a class="btn btn-gold" href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="17"></span> অফিসিয়াল পেজ ফলো করুন</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ফুটার ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-about">
+        <a class="brand" href="index.html">
+          <span class="brand-emblem"><span data-icon="star" data-size="26"></span></span>
+          <span class="brand-txt">
+            <strong style="color:#fff">প্রফেসর মোঃ আতাউর রহমান</strong>
+            <span style="color:#B9CFC5">৬ নং টেপামধুপুর ইউনিয়ন · এনসিপি</span>
+          </span>
+        </a>
+        <p>জাতীয় নাগরিক পার্টি মনোনীত চেয়ারম্যান পদপ্রার্থী — ৬ নং টেপামধুপুর ইউনিয়ন পরিষদ নির্বাচন, কাউনিয়া, রংপুর। শিক্ষকের হাতে গড়ি সুন্দর টেপামধুপুর।</p>
+      </div>
+      <div class="f-links">
+        <h4><span data-icon="chevright" data-size="16"></span> দ্রুত লিংক</h4>
+        <a href="index.html#bio"><span data-icon="book" data-size="15"></span> জীবনী</a>
+        <a href="index.html#promises"><span data-icon="check" data-size="15"></span> অঙ্গীকারনামা</a>
+        <a href="voters.html"><span data-icon="users" data-size="15"></span> ভোটার তথ্য কেন্দ্র</a>
+        <a href="frames.html"><span data-icon="camera" data-size="15"></span> ফ্রেম স্টুডিও</a>
+        <a href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="15"></span> অফিসিয়াল ফেসবুক পেজ</a>
+      </div>
+      <div class="f-contact">
+        <h4><span data-icon="phone" data-size="16"></span> যোগাযোগ</h4>
+        <a href="#" data-wa target="_blank" rel="noopener"><span data-icon="whatsapp" data-size="16"></span> হোয়াটসঅ্যাপ: ০১৩৩২০১৭১২৪</a>
+        <a href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="16"></span> পার্টির অফিসিয়াল পেজ</a>
+        <span class="fc-line"><span data-icon="pin" data-size="16"></span> ৬ নং টেপামধুপুর ইউনিয়ন, কাউনিয়া, রংপুর</span>
+      </div>
+      <div class="dev-card">
+        <div class="dev-head">
+          <span class="dev-avatar"><span data-icon="shield" data-size="24"></span></span>
+          <div><strong>ডেভেলপার</strong><span style="color:#FFB703;font-size:13.5px;font-weight:700">ওয়েবসাইট ও ডিজিটাল প্রচারণা</span></div>
+        </div>
+        <strong style="font-size:15.5px;color:#fff">মোঃ শাওন ইসলাম</strong>
+        <div class="dev-role"><span data-icon="star" data-size="14"></span> সংগঠক, জাতীয় নাগরিক পার্টি — কাউনিয়া উপজেলা শাখা</div>
+        <div class="dev-role"><span data-icon="star" data-size="14"></span> সংগঠক, জাতীয় ছাত্রশক্তি — কাউনিয়া উপজেলা</div>
+        <div class="dev-fb"><a class="btn btn-gold btn-sm" href="https://www.facebook.com/share/1BW1Hix2Gh/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="16"></span> ফেসবুক প্রোফাইল</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> — আতাউর রহমান প্রচারণা কমিটি, ৬ নং টেপামধুপুর ইউনিয়ন</span>
+      <span><span data-icon="heart" data-size="14"></span> লাল-সবুজের প্রেমে, টেপামধুপুরের সেবায়</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== ভাসমান বাটন ===== -->
+<div class="fab-wrap">
+  <button class="fab fab-top" id="toTop" aria-label="উপরে যান"><span data-icon="arrowup" data-size="24"></span></button>
+  <a class="fab fab-wa" href="#" data-wa target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ"><span data-icon="whatsapp" data-size="26"></span></a>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/firebase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/frames.js"></script>
+</body>
+</html>

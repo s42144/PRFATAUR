@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ভোটার তথ্য কেন্দ্র | প্রফেসর মোঃ আতাউর রহমান — ৬ নং টেপামধুপুর ইউনিয়ন, কাউনিয়া, রংপুর</title>
+<meta name="description" content="৬ নং টেপামধুপুর ইউনিয়নের ভোটার তথ্য কেন্দ্র — অনুসন্ধান, ওয়ার্ড ফিল্টার ও ভোটার স্লিপ ডাউনলোড/প্রিন্ট।">
+<meta name="theme-color" content="#0A4230">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== টপবার ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="ticker" id="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+    <div class="topbar-links">
+      <a class="tb-link tb-page" href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener" title="পার্টির অফিসিয়াল ফেসবুক পেজ">
+        <span data-icon="facebook" data-size="15"></span><span class="txt">অফিসিয়াল পেজ</span>
+      </a>
+      <a class="tb-link tb-wa" href="#" data-wa target="_blank" rel="noopener" title="হোয়াটসঅ্যাপে যোগাযোগ">
+        <span data-icon="whatsapp" data-size="15"></span><span class="txt">হোয়াটসঅ্যাপ</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== হেডার ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-emblem"><span data-icon="star" data-size="26"></span></span>
+      <span class="brand-txt">
+        <strong>আতাউর রহমান</strong>
+        <span>৬ নং টেপামধুপুর · এনসিপি</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="মেনু" aria-expanded="false"><span data-icon="menu" data-size="24"></span></button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html"><span data-icon="home" data-size="17"></span> হোম</a>
+      <a href="index.html#bio"><span data-icon="book" data-size="17"></span> জীবনী</a>
+      <a href="index.html#promises"><span data-icon="check" data-size="17"></span> অঙ্গীকার</a>
+      <a href="index.html#wardmap"><span data-icon="map" data-size="17"></span> ওয়ার্ড ও ম্যাপ</a>
+      <a href="voters.html" class="active"><span data-icon="users" data-size="17"></span> ভোটার তথ্য</a>
+      <a href="frames.html"><span data-icon="camera" data-size="17"></span> ফ্রেম স্টুডিও</a>
+      <a href="index.html#contact" class="btn btn-red btn-sm nav-cta"><span data-icon="heart" data-size="16"></span> সমর্থন জানান</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== পেজ হেড ===== -->
+<section class="page-head">
+  <div class="container">
+    <h1><span data-icon="users" data-size="32"></span> ভোটার তথ্য কেন্দ্র</h1>
+    <p>৬ নং টেপামধুপুর ইউনিয়নের ভোটার ডিরেক্টরি — নাম, পিতা/স্বামীর নাম বা সিরিয়াল নম্বর দিয়ে অনুসন্ধান করুন; ওয়ার্ড, গ্রাম ও কেন্দ্র অনুযায়ী ফিল্টার করুন; প্রত্যেক ভোটারের স্লিপ প্রিন্ট বা ডাউনলোড করুন।</p>
+    <span class="source-strip" id="srcBadge"><span data-icon="info" data-size="16"></span><span>ডেটা সোর্স যাচাই হচ্ছে…</span></span>
+  </div>
+</section>
+
+<!-- ===== পরিসংখ্যান ===== -->
+<div class="container" id="voterStats">
+  <div class="voter-stats">
+    <div class="vs-card">
+      <span class="vs-ic"><span data-icon="users" data-size="22"></span></span>
+      <div><div class="vs-num" id="vsTotal">০</div><div class="vs-lbl">প্রদর্শিত ভোটার</div></div>
+    </div>
+    <div class="vs-card">
+      <span class="vs-ic"><span data-icon="user" data-size="22"></span></span>
+      <div><div class="vs-num" id="vsMale">০</div><div class="vs-lbl">পুরুষ ভোটার</div></div>
+    </div>
+    <div class="vs-card">
+      <span class="vs-ic"><span data-icon="heart" data-size="22"></span></span>
+      <div><div class="vs-num" id="vsFemale">০</div><div class="vs-lbl">মহিলা ভোটার</div></div>
+    </div>
+    <div class="vs-card">
+      <span class="vs-ic"><span data-icon="vote" data-size="22"></span></span>
+      <div><div class="vs-num" id="vsWards">০</div><div class="vs-lbl">আওতাধীন ওয়ার্ড</div></div>
+    </div>
+  </div>
+
+  <!-- ফিল্টার -->
+  <div class="filter-card">
+    <div class="field search-box">
+      <span data-icon="search" data-size="18"></span>
+      <input type="text" id="fSearch" placeholder="নাম, পিতা/স্বামীর নাম বা সিরিয়াল নম্বর…">
+    </div>
+    <div class="field">
+      <label for="fWard">ওয়ার্ড</label>
+      <select id="fWard"><option value="">সব ওয়ার্ড</option></select>
+    </div>
+    <div class="field">
+      <label for="fVillage">গ্রাম</label>
+      <select id="fVillage"><option value="">সব গ্রাম</option></select>
+    </div>
+    <div class="field">
+      <label for="fCenter">ভোটকেন্দ্র</label>
+      <select id="fCenter"><option value="">সব কেন্দ্র</option></select>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" id="resetBtn"><span data-icon="refresh" data-size="16"></span> রিসেট</button>
+      <button class="btn btn-primary btn-sm" id="bulkBtn"><span data-icon="printer" data-size="16"></span> সব স্লিপ</button>
+    </div>
+  </div>
+
+  <!-- ভোটার গ্রিড -->
+  <div class="voter-grid" id="voterGrid"></div>
+  <div class="pager" id="pager"></div>
+
+  <!-- গোপনীয়তা নোট -->
+  <p class="map-note" style="margin:26px 0 10px">
+    <b>গোপনীয়তা নীতি:</b> এখানে শুধু প্রকাশিত ভোটার রোলের সাধারণ তথ্য (নাম, পিতা/স্বামী, সিরিয়াল, ওয়ার্ড, গ্রাম, কেন্দ্র, বুথ) ব্যবহৃত হয়।
+    এনআইডি নম্বর, ফোন নম্বর বা ঠিকানার সংবেদনশীল তথ্য এই ওয়েবসাইটে সংরক্ষণ ও প্রদর্শন করা হয় না।
+  </p>
+</div>
+
+<!-- ===== মোডাল ===== -->
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<!-- ===== ফুটার ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-about">
+        <a class="brand" href="index.html">
+          <span class="brand-emblem"><span data-icon="star" data-size="26"></span></span>
+          <span class="brand-txt">
+            <strong style="color:#fff">প্রফেসর মোঃ আতাউর রহমান</strong>
+            <span style="color:#B9CFC5">৬ নং টেপামধুপুর ইউনিয়ন · এনসিপি</span>
+          </span>
+        </a>
+        <p>জাতীয় নাগরিক পার্টি মনোনীত চেয়ারম্যান পদপ্রার্থী — ৬ নং টেপামধুপুর ইউনিয়ন পরিষদ নির্বাচন, কাউনিয়া, রংপুর। শিক্ষকের হাতে গড়ি সুন্দর টেপামধুপুর।</p>
+      </div>
+      <div class="f-links">
+        <h4><span data-icon="chevright" data-size="16"></span> দ্রুত লিংক</h4>
+        <a href="index.html#bio"><span data-icon="book" data-size="15"></span> জীবনী</a>
+        <a href="index.html#promises"><span data-icon="check" data-size="15"></span> অঙ্গীকারনামা</a>
+        <a href="voters.html"><span data-icon="users" data-size="15"></span> ভোটার তথ্য কেন্দ্র</a>
+        <a href="frames.html"><span data-icon="camera" data-size="15"></span> ফ্রেম স্টুডিও</a>
+        <a href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="15"></span> অফিসিয়াল ফেসবুক পেজ</a>
+      </div>
+      <div class="f-contact">
+        <h4><span data-icon="phone" data-size="16"></span> যোগাযোগ</h4>
+        <a href="#" data-wa target="_blank" rel="noopener"><span data-icon="whatsapp" data-size="16"></span> হোয়াটসঅ্যাপ: ০১৩৩২০১৭১২৪</a>
+        <a href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="16"></span> পার্টির অফিসিয়াল পেজ</a>
+        <span class="fc-line"><span data-icon="pin" data-size="16"></span> ৬ নং টেপামধুপুর ইউনিয়ন, কাউনিয়া, রংপুর</span>
+      </div>
+      <div class="dev-card">
+        <div class="dev-head">
+          <span class="dev-avatar"><span data-icon="shield" data-size="24"></span></span>
+          <div><strong>ডেভেলপার</strong><span style="color:#FFB703;font-size:13.5px;font-weight:700">ওয়েবসাইট ও ডিজিটাল প্রচারণা</span></div>
+        </div>
+        <strong style="font-size:15.5px;color:#fff">মোঃ শাওন ইসলাম</strong>
+        <div class="dev-role"><span data-icon="star" data-size="14"></span> সংগঠক, জাতীয় নাগরিক পার্টি — কাউনিয়া উপজেলা শাখা</div>
+        <div class="dev-role"><span data-icon="star" data-size="14"></span> সংগঠক, জাতীয় ছাত্রশক্তি — কাউনিয়া উপজেলা</div>
+        <div class="dev-fb"><a class="btn btn-gold btn-sm" href="https://www.facebook.com/share/1BW1Hix2Gh/" target="_blank" rel="noopener"><span data-icon="facebook" data-size="16"></span> ফেসবুক প্রোফাইল</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> — আতাউর রহমান প্রচারণা কমিটি, ৬ নং টেপামধুপুর ইউনিয়ন</span>
+      <span><span data-icon="heart" data-size="14"></span> লাল-সবুজের প্রেমে, টেপামধুপুরের সেবায়</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== ভাসমান বাটন ===== -->
+<div class="fab-wrap">
+  <button class="fab fab-top" id="toTop" aria-label="উপরে যান"><span data-icon="arrowup" data-size="24"></span></button>
+  <a class="fab fab-wa" href="#" data-wa target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ"><span data-icon="whatsapp" data-size="26"></span></a>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/firebase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/slip.js"></script>
+<script src="assets/js/voters.js"></script>
+</body>
+</html>

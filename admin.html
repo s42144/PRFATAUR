@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাডমিন প্যানেল | আতাউর রহমান প্রচারণা — টেপামধুপুর</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A4230">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span data-icon="shield" data-size="16"></span><span>অ্যাডমিন প্যানেল — শুধু প্রচারণা কমিটির জন্য</span>
+    </div>
+    <div class="topbar-links">
+      <a class="tb-link tb-page" href="index.html"><span data-icon="home" data-size="15"></span><span class="txt">ওয়েবসাইট</span></a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-emblem"><span data-icon="landmark" data-size="24"></span></span>
+      <span class="brand-txt">
+        <strong>অ্যাডমিন প্যানেল</strong>
+        <span>ভোটার ও নোটিশ ম্যানেজমেন্ট</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<div class="container" style="padding:36px 0 60px">
+
+  <!-- গেট -->
+  <div class="gate-card" id="gateCard" style="display:none">
+    <span data-icon="shield" data-size="44"></span>
+    <h3>অ্যাডমিন কোড দিন</h3>
+    <p class="muted" style="margin-bottom:16px">কোডটি assets/js/config.js ফাইলের adminPasscode ভ্যালু (ডিফল্ট: tepamadhupur-6)। নিরাপত্তার জন্য কোড বদলে ফেলুন।</p>
+    <form id="gateForm" class="form-grid" style="grid-template-columns:1fr">
+      <div class="field"><input type="password" id="gateCode" placeholder="অ্যাডমিন কোড" required></div>
+      <button class="btn btn-primary btn-block" type="submit"><span data-icon="check" data-size="18"></span> প্রবেশ করুন</button>
+    </form>
+  </div>
+
+  <!-- কনটেন্ট -->
+  <div id="adminContent" style="display:none">
+    <span class="source-strip" id="fbBadge"><span data-icon="info" data-size="16"></span><span>স্ট্যাটাস যাচাই হচ্ছে…</span></span>
+
+    <div class="admin-status" style="margin-top:20px">
+      <div class="vs-card"><span class="vs-ic"><span data-icon="users" data-size="20"></span></span><div><div class="vs-num" id="stVoters">—</div><div class="vs-lbl">ভোটার</div></div></div>
+      <div class="vs-card"><span class="vs-ic"><span data-icon="megaphone" data-size="20"></span></span><div><div class="vs-num" id="stNotices">—</div><div class="vs-lbl">নোটিশ</div></div></div>
+      <div class="vs-card"><span class="vs-ic"><span data-icon="heart" data-size="20"></span></span><div><div class="vs-num" id="stVols">—</div><div class="vs-lbl">সমর্থক</div></div></div>
+      <div class="vs-card"><span class="vs-ic"><span data-icon="facebook" data-size="20"></span></span><div><div class="vs-num" style="font-size:15px;line-height:1.4"><a href="https://www.facebook.com/share/19XczesQLG/" target="_blank" rel="noopener">অফিসিয়াল পেজ</a></div><div class="vs-lbl">হাইলাইট লিংক</div></div></div>
+    </div>
+
+    <div class="admin-note">
+      <span data-icon="info" data-size="18"></span>
+      <span>সব ডেটা Firestore-এ সংরক্ষিত হয়। Firebase কনফিগ করার বিস্তারিত নির্দেশনা <b>README.md</b> ফাইলে আছে। নমুনা ডেটা শুধু দেখার জন্য — সেগুলো Firestore-এ যায় না।</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="paneVoters"><span data-icon="users" data-size="17"></span> ভোটার ম্যানেজ</button>
+      <button class="tab-btn" data-tab="paneImport"><span data-icon="upload" data-size="17"></span> বাল্ক ইমপোর্ট</button>
+      <button class="tab-btn" data-tab="paneNotices"><span data-icon="megaphone" data-size="17"></span> নোটিশ</button>
+      <button class="tab-btn" data-tab="paneVols"><span data-icon="heart" data-size="17"></span> সমর্থক</button>
+      <button class="tab-btn" data-tab="paneExport"><span data-icon="download" data-size="17"></span> এক্সপোর্ট</button>
+    </div>
+
+    <!-- ভোটার -->
+    <div class="tab-pane active" id="paneVoters">
+      <div class="vol-card" style="margin-bottom:20px">
+        <h3><span data-icon="plus" data-size="20"></span> নতুন ভোটার যোগ করুন</h3>
+        <form id="voterForm" class="form-grid">
+          <div class="field"><label>সিরিয়াল নম্বর</label><input type="number" name="serial" required placeholder="যেমন: 105"></div>
+          <div class="field"><label>নাম</label><input name="name" required placeholder="পূর্ণ নাম"></div>
+          <div class="field"><label>পিতা/স্বামীর নাম</label><input name="father" placeholder="পিতা বা স্বামীর নাম"></div>
+          <div class="field"><label>লিঙ্গ</label><select name="gender"><option>পুরুষ</option><option>মহিলা</option></select></div>
+          <div class="field"><label>ওয়ার্ড</label><select name="ward" id="aWard"></select></div>
+          <div class="field"><label>গ্রাম</label><select name="village" id="aVillage"></select></div>
+          <div class="field"><label>ভোটকেন্দ্র</label><select name="center" id="aCenter"></select></div>
+          <div class="field"><label>বুথ</label><input name="booth" placeholder="যেমন: বুথ ১"></div>
+          <div class="fg-full"><button class="btn btn-primary btn-block" type="submit"><span data-icon="check" data-size="18"></span> সংরক্ষণ করুন</button></div>
+        </form>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>সিরিয়াল</th><th>নাম</th><th>পিতা/স্বামী</th><th>ওয়ার্ড</th><th>গ্রাম</th><th>কেন্দ্র</th><th>অ্যাকশন</th></tr></thead>
+          <tbody id="voterTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ইমপোর্ট -->
+    <div class="tab-pane" id="paneImport">
+      <div class="vol-card">
+        <h3><span data-icon="upload" data-size="20"></span> JSON দিয়ে বাল্ক ইমপোর্ট</h3>
+        <p class="muted">ফরম্যাট: ভোটার অবজেক্টের অ্যারে — serial, name, father, gender (পুরুষ/মহিলা), ward, village, center, booth। ফাইল আপলোড বা নিচে পেস্ট করুন।</p>
+        <div style="display:flex;gap:10px;margin:12px 0">
+          <button class="btn btn-outline btn-sm" id="loadSampleBtn"><span data-icon="file" data-size="16"></span> নমুনা ফরম্যাট লোড</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer"><span data-icon="upload" data-size="16"></span> ফাইল থেকে লোড<input type="file" id="fileImport" accept=".json" hidden></label>
+        </div>
+        <textarea class="json-box" id="jsonBox" placeholder='[{"serial": 101, "name": "মোঃ …", ...}]'></textarea>
+        <div style="margin-top:14px">
+          <button class="btn btn-primary btn-block" id="importBtn"><span data-icon="upload" data-size="18"></span> Firestore-এ ইমপোর্ট করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- নোটিশ -->
+    <div class="tab-pane" id="paneNotices">
+      <div class="vol-card" style="margin-bottom:20px">
+        <h3><span data-icon="megaphone" data-size="20"></span> নতুন নোটিশ</h3>
+        <form id="noticeForm" class="form-grid">
+          <div class="field fg-full"><label>শিরোনাম</label><input name="ntitle" placeholder="নোটিশের শিরোনাম"></div>
+          <div class="field fg-full"><label>বিবরণ</label><textarea name="nbody" placeholder="নোটিশের বিবরণ"></textarea></div>
+          <div class="field"><label>তারিখ/লেবেল</label><input name="ndate" placeholder="যেমন: ২১ ডিসেম্বর"></div>
+          <div class="field"><label>লিংক (ঐচ্ছিক)</label><input name="nlink" placeholder="https://…"></div>
+          <div class="fg-full"><button class="btn btn-primary btn-block" type="submit"><span data-icon="check" data-size="18"></span> সংরক্ষণ করুন</button></div>
+        </form>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>শিরোনাম</th><th>তারিখ</th><th>অ্যাকশন</th></tr></thead>
+          <tbody id="noticeTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- সমর্থক -->
+    <div class="tab-pane" id="paneVols">
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>নাম</th><th>মোবাইল</th><th>ওয়ার্ড</th><th>গ্রাম</th><th>বার্তা</th></tr></thead>
+          <tbody id="volTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- এক্সপোর্ট -->
+    <div class="tab-pane" id="paneExport">
+      <div class="vol-card">
+        <h3><span data-icon="download" data-size="20"></span> ডেটা এক্সপোর্ট</h3>
+        <p class="muted">ভোটার তালিকা JSON ফাইল হিসেবে ডাউনলোড করুন — ব্যাকআপ বা অন্য সিস্টেমে ব্যবহারের জন্য।</p>
+        <button class="btn btn-primary" id="exportBtn"><span data-icon="download" data-size="18"></span> ভোটার JSON ডাউনলোড</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" style="margin-top:0">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> — আতাউর রহমান প্রচারণা কমিটি, ৬ নং টেপামধুপুর ইউনিয়ন</span>
+    <span><span data-icon="heart" data-size="14"></span> ডেভেলপার: মোঃ শাওন ইসলাম — <a href="https://www.facebook.com/share/1BW1Hix2Gh/" target="_blank" rel="noopener" style="color:#FFB703">ফেসবুক</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/firebase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
